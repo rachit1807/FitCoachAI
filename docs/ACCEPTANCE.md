@@ -12,7 +12,7 @@ Automated tests validate software logic; physical movement classification and fo
 ## Hands-free controls
 - Click Start Workout near your Mac. Move into view during the ten-second countdown.
 - Remain out of view until the timer ends: detection must wait and counting must stay at zero.
-- Enable gestures, face the camera, cross wrists near opposite shoulders for at least 1.3 seconds. Verify start, pause and resume; release between commands.
+- Enable gestures, face the camera, cross wrists near opposite shoulders for at least 0.45 seconds. Verify start, pause and resume; release between commands.
 - During a workout, step out of frame and return; verify partial motions are discarded.
 - Verify opt-out prevents gesture activation.
 

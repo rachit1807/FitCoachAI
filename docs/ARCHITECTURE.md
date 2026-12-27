@@ -44,8 +44,8 @@ The pose angle is 2D, so an oblique perspective or self-occlusion can distort me
 
 ## Advanced pipeline
 
-- **Temporal recognition:** client-only rolling window of 2D joint features, with movement-template comparisons and an ambiguity margin. Three consistent decisions are required before an idle session is automatically selected. No exercise is switched during an active workout or routine. These are heuristic rules, not a trained classifier.
-- **Gesture latch:** opt-in cross-arm pose held for 1.3 s. Release and cooldown prevent repeated triggers.
+- **Temporal recognition:** client-only rolling window of 2D joint features, with movement-template comparisons and an ambiguity margin. Two consistent decisions are required before an idle session is automatically selected. No exercise is switched during an active workout or routine. These are heuristic rules, not a trained classifier.
+- **Gesture latch:** opt-in cross-arm pose held for 0.45 s. Release and cooldown prevent repeated triggers.
 - **Tempo:** the rep counter timestamps first departure from the starting zone, target crossing, and return. The reported times are smoothed threshold timings, not physiological measurements.
 - **Symmetry:** when both landmarks are visible, report the corresponding projected left and right angles. Unilateral exercises are not scored for angle similarity.
 - **Routines:** templates stay in browser localStorage; a run ID and step context associate individual saved workouts.

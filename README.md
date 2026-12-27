@@ -4,7 +4,7 @@
 
 > 15 tracked exercises · hands-free gestures · local pose estimation · workout analytics · PDF reports
 
-![Tests](https://img.shields.io/badge/Automated%20tests-118%20passed-2da44e)
+![Tests](https://img.shields.io/badge/Automated%20tests-125%20passed-2da44e)
 ![Exercises](https://img.shields.io/badge/Exercises-15-ff9b72)
 ![Privacy](https://img.shields.io/badge/Privacy-On%20device-5555aa)
 
@@ -66,8 +66,8 @@ If Safari asks for camera access, choose Allow. If access was previously denied,
 4. Click Start Workout while near your Mac, then move into the starting position during the 10-second countdown. The app starts automatically once the countdown ends and a stable body pose is visible. Cancel at any time. Tracking automatically pauses for missing landmarks and resumes from a valid starting zone when you return. The app counts a complete cycle only after crossing both thresholds in the correct direction.
 5. Listen for cues or toggle voice guidance off. Each completed rep receives a heuristic form score.
 6. Pause or reset a session as desired. Save completed or partial workouts explicitly.
-7. Optionally enable Auto-detect and perform a slow practice movement before starting. The selection changes only before a session and only with consistent motion evidence; manual selection disables it.
-8. Optional gestures: face the camera and cross wrists near opposite shoulders for 1.3 seconds, then release. The gesture toggles start, pause and resume; it is disabled during the countdown. This feature is opt-in.
+7. Optionally enable Auto-detect and perform a slow practice movement before starting. There is no initial exercise selection. The selected exercise and spoken announcement update when consistent new motion is detected before a session; manual selection disables recognition.
+8. Optional gestures: face the camera and cross wrists near opposite shoulders for 0.45 seconds, then release. The gesture toggles start, pause and resume; it is disabled during the countdown. Gesture start skips the manual 10-second countdown but waits for a stable valid pose. The gesture is detected from upper-body landmarks even if legs are outside the frame. This feature is opt-in.
 9. Use Workout routines to create ordered exercise steps, then save and advance after each completed exercise.
 10. Review per-rep tempo, projected left/right angles, form trends and personal bests. Download a PDF from History, or compare detected counts with your manual count in Accuracy Lab.
 
@@ -115,12 +115,12 @@ npm test
 npm run build
 ```
 
-Verification completed in the development environment: **87 Vitest tests, 31 pytest tests and successful Vite production build**. API tests use temporary SQLite databases. GitHub Actions configuration is included; remote CI has not been run yet.
+Verification completed in the development environment: **94 Vitest tests, 31 pytest tests and successful Vite production build**. API tests use temporary SQLite databases. GitHub Actions configuration is included; remote CI has not been run yet.
 
 ```mermaid
 pie showData
-    title Automated tests executed (118 passed)
-    "Frontend / Vitest" : 87
+    title Automated tests executed (125 passed)
+    "Frontend / Vitest" : 94
     "Backend / pytest" : 31
 ```
 
@@ -128,9 +128,9 @@ The following chart shows **actual automated test counts**, not physical-camera 
 
 | Suite | Passed |
 | --- | ---: |
-| Frontend | 87 |
+| Frontend | 94 |
 | Backend | 31 |
-| Total | 118 |
+| Total | 125 |
 
 ### Manual acceptance
 

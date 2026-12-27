@@ -23,6 +23,6 @@
 
 **How are tempo and symmetry measured?** The timed state machine measures outward, return and total rep duration. Visible corresponding 2D joint angles are compared; the difference is a projected estimate and unilateral movements are excluded from symmetry scoring.
 
-**How do hands-free controls avoid repeated triggers?** A deliberate cross-arm pose must hold for 1.3 seconds, then release before a second trigger; a cooldown adds protection. The feature is opt-in.
+**How do hands-free controls avoid repeated triggers?** A deliberate cross-arm pose must hold for 0.45 seconds, then release before a second trigger; a cooldown adds protection. The feature is opt-in.
 
 **How are routines and reports handled?** Browser localStorage retains routine templates; one run identifier associates separately saved exercise rows. Report generation constructs local PDF pages using actual stored data.

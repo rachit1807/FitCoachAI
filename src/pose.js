@@ -1,6 +1,6 @@
 import { FilesetResolver, PoseLandmarker } from '@mediapipe/tasks-vision';
 import { assessPose } from './engine';
-import {motionFeatures} from './advanced';
+import {motionFeatures,gestureFeatures} from './advanced';
 const wasm='/wasm';
 export async function localAssetsReady(){
  try{
@@ -34,5 +34,5 @@ export function framePose(model, video, canvas, exercise, sample, now, preferred
   renderSkeleton(canvas,points,video.videoWidth,video.videoHeight);
   const lighting=lightLevel(video,sample);
   if(lighting<42)return {ready:false,feedback:'Lighting is too low — turn on a light',lighting};
-  const aspect=video.videoWidth/video.videoHeight;return {...assessPose(points,exercise,aspect,preferredSide),lighting,features:motionFeatures(points,aspect)};
+  const aspect=video.videoWidth/video.videoHeight;return {...assessPose(points,exercise,aspect,preferredSide),lighting,features:motionFeatures(points,aspect),gesture:gestureFeatures(points,aspect)};
 }
