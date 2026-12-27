@@ -27,3 +27,9 @@
 
 - Hosted edition: separate browser-local result storage, Vercel build configuration, camera permission policy, and storage tests. Local FastAPI/SQLite workflow preserved. 98 frontend tests and hosted build pass.
 - Production deployment verified ready on Vercel Hobby: https://fitcoachai-one.vercel.app. Public root, model and both WASM assets returned HTTP 200. Public workout data stays in each browser profile; local backend is not deployed. Physical camera verification remains pending.
+
+## Mobile usability audit — 2026-12-27
+- Verified the deployed coach at 320, 375, 390 and 430 CSS pixels in a browser viewport; exposed drawer stacking and clipped camera setup on small phones.
+- Fixed drawer stacking, added a dismissible backdrop and explicit accessible close control, enlarged touch targets, prevented camera placeholder clipping, improved mobile input sizing and accessible switch state.
+- Local browser checks: navigation to routines/history/accuracy, routine creation, 10 vs 9 count comparison (90%), Auto-detect and Gestures on/off, manual shoulder press selection, no page-width overflow on tested phone widths.
+- 98 frontend tests passed and hosted build succeeded. Physical phone camera, voice audio and pose/gesture recognition still require real-device validation; Safari automation was unavailable.
