@@ -8,3 +8,5 @@ __pycache__/
 .env
 .DS_Store
 public/models/*.task
+public/wasm/
+.cache-install.log

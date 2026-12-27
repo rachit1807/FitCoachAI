@@ -1,0 +1,7 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"FitCoachAI: Start local app","type":"shell","command":"./scripts/start.sh","options":{"cwd":"${workspaceFolder}"},"problemMatcher":[],"presentation":{"reveal":"always","panel":"dedicated"}},
+    {"label":"FitCoachAI: Run tests","type":"shell","command":"npm test && .venv/bin/python -m pytest backend/tests -q && npm run build","options":{"cwd":"${workspaceFolder}"},"problemMatcher":[]}
+  ]
+}
