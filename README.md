@@ -2,6 +2,10 @@
 
 **Private, real-time exercise coaching on your Mac.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel&logoColor=white)](https://fitcoachai-one.vercel.app)
+
+**Live application:** [fitcoachai-one.vercel.app](https://fitcoachai-one.vercel.app)
+
 > 15 tracked exercises · hands-free gestures · local pose estimation · workout analytics · PDF reports
 
 ![Tests](https://img.shields.io/badge/Automated%20tests-129%20passed-2da44e)
@@ -33,7 +37,7 @@ FitCoachAI uses a browser-based MediaPipe Pose Landmarker to draw a live skeleto
 
 ## Hosted edition
 
-The hosted web build runs completely client-side after the model assets load. It stores workout history in the visitor’s own browser storage, not a shared public server. Camera footage never leaves the device. Browser storage is specific to that device and site; clearing it removes hosted workout history. Export a PDF to keep a copy. Allow camera access over HTTPS and keep Voice on for spoken feedback.
+[Open FitCoachAI online](https://fitcoachai-one.vercel.app). The hosted web build runs completely client-side after the model assets load. It stores workout history in the visitor’s own browser storage, not a shared public server. Camera footage never leaves the device. Browser storage is specific to that device, browser profile and site; separate visitors cannot see each other’s workout records. People sharing the same browser profile share that profile’s history, and clearing site data removes hosted workout history. No account or cross-device history sync is provided. Export a PDF to keep a copy. Allow camera access over HTTPS and keep Voice on for spoken feedback.
 
 The local edition still uses FastAPI and SQLite. Build the hosted edition with `npm run build:hosted`; Vercel uses the included configuration, which prepares the official model and WASM assets at build time. The first visit requires a connection to load the web app.
 

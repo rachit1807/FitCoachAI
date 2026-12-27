@@ -26,3 +26,4 @@
 - Recognition and gesture refinement: neutral initial exercise selection, better shoulder-press/push-up landmark recognition, spoken exercise announcements, visible detection status, independent upper-body gesture tracking, 450ms gesture hold and hands-free start without the manual countdown. 94 frontend tests and production build passed; live camera validation still required.
 
 - Hosted edition: separate browser-local result storage, Vercel build configuration, camera permission policy, and storage tests. Local FastAPI/SQLite workflow preserved. 98 frontend tests and hosted build pass.
+- Production deployment verified ready on Vercel Hobby: https://fitcoachai-one.vercel.app. Public root, model and both WASM assets returned HTTP 200. Public workout data stays in each browser profile; local backend is not deployed. Physical camera verification remains pending.
