@@ -4,7 +4,7 @@
 
 > 15 tracked exercises · hands-free gestures · local pose estimation · workout analytics · PDF reports
 
-![Tests](https://img.shields.io/badge/Automated%20tests-125%20passed-2da44e)
+![Tests](https://img.shields.io/badge/Automated%20tests-129%20passed-2da44e)
 ![Exercises](https://img.shields.io/badge/Exercises-15-ff9b72)
 ![Privacy](https://img.shields.io/badge/Privacy-On%20device-5555aa)
 
@@ -30,6 +30,12 @@ FitCoachAI uses a browser-based MediaPipe Pose Landmarker to draw a live skeleto
 ![SQLite](https://img.shields.io/badge/SQLite-Local_storage-003B57?logo=sqlite&logoColor=white)
 ![Vitest](https://img.shields.io/badge/Vitest-Tests-729B1B?logo=vitest&logoColor=white)
 ![pytest](https://img.shields.io/badge/pytest-Tests-0A9EDC?logo=pytest&logoColor=white)
+
+## Hosted edition
+
+The hosted web build runs completely client-side after the model assets load. It stores workout history in the visitor’s own browser storage, not a shared public server. Camera footage never leaves the device. Browser storage is specific to that device and site; clearing it removes hosted workout history. Export a PDF to keep a copy. Allow camera access over HTTPS and keep Voice on for spoken feedback.
+
+The local edition still uses FastAPI and SQLite. Build the hosted edition with `npm run build:hosted`; Vercel uses the included configuration, which prepares the official model and WASM assets at build time. The first visit requires a connection to load the web app.
 
 ## Run locally on macOS
 
@@ -115,12 +121,12 @@ npm test
 npm run build
 ```
 
-Verification completed in the development environment: **94 Vitest tests, 31 pytest tests and successful Vite production build**. API tests use temporary SQLite databases. GitHub Actions configuration is included; remote CI has not been run yet.
+Verification completed in the development environment: **98 Vitest tests, 31 pytest tests and successful Vite production build**. API tests use temporary SQLite databases. GitHub Actions configuration is included; remote CI has not been run yet.
 
 ```mermaid
 pie showData
-    title Automated tests executed (125 passed)
-    "Frontend / Vitest" : 94
+    title Automated tests executed (129 passed)
+    "Frontend / Vitest" : 98
     "Backend / pytest" : 31
 ```
 
@@ -128,9 +134,9 @@ The following chart shows **actual automated test counts**, not physical-camera 
 
 | Suite | Passed |
 | --- | ---: |
-| Frontend | 94 |
+| Frontend | 98 |
 | Backend | 31 |
-| Total | 125 |
+| Total | 129 |
 
 ### Manual acceptance
 
@@ -138,7 +144,7 @@ See [Safari and physical-camera acceptance checklist](docs/ACCEPTANCE.md). Synth
 
 ## Release workflow
 
-After applying the update, run tests and the acceptance checklist on your Mac. Do not commit the local SQLite database, camera data, Python environment, Node dependencies or generated model assets. The model is obtained using the included asset script. The repository can remain local-only; publication is not deployment.
+After applying the update, run tests and the acceptance checklist on your Mac. Do not commit the local SQLite database, camera data, Python environment, Node dependencies or generated model assets. The model is obtained using the included asset script. The hosted edition uses private browser storage; the local edition continues using SQLite.
 
 ## Privacy and safety
 

@@ -24,3 +24,5 @@
 - Separate localhost integration QA: frontend root, proxied health endpoint, local pose model and both WASM runtimes returned HTTP 200. Synthetic QA workout analytics and routine context saved/read/deleted in an isolated SQLite database. Safari automation timed out; physical acceptance remains pending.
 
 - Recognition and gesture refinement: neutral initial exercise selection, better shoulder-press/push-up landmark recognition, spoken exercise announcements, visible detection status, independent upper-body gesture tracking, 450ms gesture hold and hands-free start without the manual countdown. 94 frontend tests and production build passed; live camera validation still required.
+
+- Hosted edition: separate browser-local result storage, Vercel build configuration, camera permission policy, and storage tests. Local FastAPI/SQLite workflow preserved. 98 frontend tests and hosted build pass.

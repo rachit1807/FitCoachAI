@@ -5,7 +5,7 @@ const wasm='/wasm';
 export async function localAssetsReady(){
  try{
   const responses=await Promise.all(['/models/pose_landmarker_lite.task','/wasm/vision_wasm_internal.wasm','/wasm/vision_wasm_nosimd_internal.wasm'].map(path=>fetch(path,{method:'HEAD',cache:'no-store'})));
-  return responses.every(r=>r.ok&&!r.headers.get('content-type')?.includes('text/html')&&Number(r.headers.get('content-length'))>1000);
+  return responses.every(r=>r.ok&&!r.headers.get('content-type')?.includes('text/html')&&(r.headers.get('content-length')===null||Number(r.headers.get('content-length'))>1000));
  }catch{return false;}
 }
 export async function createPose() {

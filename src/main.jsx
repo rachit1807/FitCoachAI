@@ -5,6 +5,7 @@ import {EXERCISES,RepCounter,accuracy} from './engine';
 import {createPose,framePose,localAssetsReady} from './pose';
 import {MotionRecognizer,GestureLatch,crossedArms,symmetry,measuredAverage,summarizeTempo} from './advanced';
 import {downloadReport} from './report';
+import {workoutStorage,browserStorageMode} from './storage';
 import Demo from './Demo';
 import Routines from './Routines';
 import {createStartGate,advanceStartGate} from './startGate';
@@ -173,17 +174,17 @@ export function App(){
    const routine=activeRoutine?{id:activeRoutine.runId,name:activeRoutine.name,step:activeRoutine.index+1,total:activeRoutine.steps.length}:null;
    const analytics=s.timings.length===s.reps&&s.symmetryScores.length===s.reps?{timings:s.timings,symmetry:s.symmetryScores}:null;
    try{
-     const response=await fetch('/api/workouts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exercise,reps:s.reps,sets:s.sets+(s.inSet>0?1:0),seconds:Math.min(86400,Math.floor((Date.now()-s.started)/1000)),scores:s.scores,analytics,routine})});
-     if(!response.ok)throw Error('API returned '+response.status);await response.json();await loadHistory();
+     await workoutStorage().save({exercise,reps:s.reps,sets:s.sets+(s.inSet>0?1:0),seconds:Math.min(86400,Math.floor((Date.now()-s.started)/1000)),scores:s.scores,analytics,routine});
+     await loadHistory();
      if(activeRoutine&&s.finished&&activeRoutine.index+1<activeRoutine.steps.length){
        const next={...activeRoutine,index:activeRoutine.index+1};setActiveRoutine(next);selectRoutineStep(next);speak('Exercise saved. Next exercise: '+EXERCISES[next.steps[next.index].exercise].name,true);
      }else{
        publish({...live.current,finished:true,feedback:'Workout saved locally'});setSaved(true);
        if(activeRoutine){setRoutineMessage(s.finished?'Routine complete! All exercises saved.':'Partial exercise saved. Routine ended.');setActiveRoutine(null);}
      }
-   }catch(e){setError('Could not save results. Keep this page open and retry after starting the backend. '+e.message);}finally{setSaving(false);}
+   }catch(e){setError('Could not save results. '+(browserStorageMode?'Check that browser storage is available. ':'Keep this page open and retry after starting the backend. ')+e.message);}finally{setSaving(false);}
  }
- async function loadHistory(){try{const r=await fetch('/api/workouts');if(!r.ok)throw Error(r.status);setHistory(await r.json());setHistoryError('');}catch(e){setHistoryError('Cannot reach the local workout API. Start the backend and retry.');}}
+ async function loadHistory(){try{setHistory(await workoutStorage().list());setHistoryError('');}catch(e){setHistoryError(browserStorageMode?'Cannot read workout history from this browser.':'Cannot reach the local workout API. Start the backend and retry.');}}
  useEffect(()=>{mounted.current=true;loadHistory();localAssetsReady().then(value=>{if(mounted.current)setAssetsReady(value);});const i=setInterval(()=>setClock(Date.now()),250);return()=>{mounted.current=false;clearInterval(i);generation.current++;cancelAnimationFrame(raf.current);stream.current?.getTracks().forEach(t=>t.stop());model.current?.close();window.speechSynthesis?.cancel();};},[]);
  function navigate(next){if(next!=='coach'&&camera!=='off')stopCamera();if(next==='accuracy')setDetected(String(live.current.reps));if(next==='history')loadHistory();setPage(next);setNavOpen(false);}
  const locked=(!!session.started&&!saved)||session.preparing, countdown=Math.min(10,Math.max(0,Math.ceil((session.countdownUntil-clock)/1000))), rest=Math.max(0,Math.ceil((session.restUntil-clock)/1000)), total=plan.sets*plan.target;
@@ -193,12 +194,12 @@ export function App(){
  const categories=['All','Upper body','Lower body','Core','Cardio'];
  const compared=actual.trim()!==''&&detected.trim()!==''?accuracy(Number(actual),Number(detected)):null;
  const totalHistory=history.reduce((n,h)=>n+h.reps,0);
- async function remove(id){try{const r=await fetch('/api/workouts/'+id,{method:'DELETE'});if(!r.ok)throw Error(r.status);await loadHistory();}catch{setHistoryError('Delete failed. Please retry.');}}
+ async function remove(id){try{await workoutStorage().remove(id);await loadHistory();}catch{setHistoryError('Delete failed. Please retry.');}}
  return <div className="shell"><MotionScene/>
  <aside className={navOpen?'sidebar open':'sidebar'}><div className="brand"><span className="brand-icon"><Activity size={26}/></span><div>FitCoach<span>AI</span><small>PERSONAL TRAINING SYSTEM</small></div></div><div className="nav-label">WORKSPACE</div>
  {pages.map(([id,name,Icon])=><button key={id} className={'nav '+(id===page?'selected':'')} onClick={()=>navigate(id)}><Icon size={19}/>{name}<ChevronRight size={14}/></button>)}
- <div className="privacy"><ShieldCheck size={22}/><b>Private by design</b><p>Camera frames stay on your device. Only workout results are stored locally.</p></div><div className="sidebar-footer">FITCOACH AI <span>v1.0</span></div></aside>
- <main><header><div className="breadcrumb"><button className="mobile-menu icon-btn" onClick={()=>setNavOpen(!navOpen)}>{navOpen?<X/>:<Menu/>}</button>Dashboard <ChevronRight size={15}/> <b>{pages.find(x=>x[0]===page)[1]}</b></div><span className="local"><i/> {assetsReady===true?'Offline-ready · local processing':assetsReady===false?'Local model setup needed':'Checking local model'}</span></header>
+ <div className="privacy"><ShieldCheck size={22}/><b>Private by design</b><p>Camera frames stay on your device. {browserStorageMode?'Workout history stays in this browser.':'Only workout results are stored locally.'}</p></div><div className="sidebar-footer">FITCOACH AI <span>v1.0</span></div></aside>
+ <main><header><div className="breadcrumb"><button className="mobile-menu icon-btn" onClick={()=>setNavOpen(!navOpen)}>{navOpen?<X/>:<Menu/>}</button>Dashboard <ChevronRight size={15}/> <b>{pages.find(x=>x[0]===page)[1]}</b></div><span className="local"><i/> {assetsReady===true?(browserStorageMode?'Private browser storage · on-device AI':'Offline-ready · local processing'):assetsReady===false?'Local model setup needed':'Checking local model'}</span></header>
  {page==='coach'&&<><section className="heading"><div><div className="eyebrow">YOUR TRAINING SPACE</div><h1>Move with <em>confidence.</em></h1><p>Real-time guidance for every rep.</p></div><button className="secondary" onClick={()=>setVoice(!voice)}>{voice?<Volume2 size={18}/>:<VolumeX size={18}/>} Voice {voice?'on':'off'}</button></section>
  {activeRoutine&&<div className="routine-banner"><div><b>{activeRoutine.name}</b><small>Exercise {activeRoutine.index+1} of {activeRoutine.steps.length} · {current.name}</small></div><button className="secondary" onClick={endRoutine}>End routine</button></div>}{routineMessage&&<div className="routine-banner" role="status">{routineMessage}<button className="icon-btn" onClick={()=>setRoutineMessage('')}>×</button></div>}
  <section className="panel coach-tools"><div><button className={autoDetect?'primary':'secondary'} disabled={locked||!!activeRoutine} onClick={toggleAuto}><Brain size={18}/> Auto-detect {autoDetect?'on':'off'}</button><p>{autoDetect?(recognition?'Detected: '+recognition.name:'Scanning — perform a few controlled reps; ambiguous movements remain unselected.'):'Choose an exercise manually or enable recognition.'}</p></div><div><button className={gestures?'primary':'secondary'} onClick={toggleGestures}><Hand size={18}/> Gestures {gestures?'on':'off'}</button><p>Face the camera, cross your hands over opposite shoulders for about half a second. Release to re-arm.</p>{gestures&&<div className="gesture-meter" role="status"><div><i style={{width:(gestureStatus.progress*100)+'%'}}/></div><span>{gestureStatus.state==='release'?'Gesture accepted — release hands':gestureStatus.state==='holding'?'Gesture detected — hold briefly':'Ready for your gesture'}</span></div>}</div></section>
