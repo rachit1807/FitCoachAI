@@ -2,15 +2,15 @@
 
 **Private, real-time exercise coaching on your Mac.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Vercel-black?logo=vercel&logoColor=white)](https://fitcoachai-one.vercel.app)
+[![Live Demo](docs/badges/live.svg)](https://fitcoachai-one.vercel.app)
 
 **Live application:** [fitcoachai-one.vercel.app](https://fitcoachai-one.vercel.app)
 
 > 15 tracked exercises · hands-free gestures · local pose estimation · workout analytics · PDF reports
 
-![Tests](https://img.shields.io/badge/Automated%20tests-129%20passed-2da44e)
-![Exercises](https://img.shields.io/badge/Exercises-15-ff9b72)
-![Privacy](https://img.shields.io/badge/Privacy-On%20device-5555aa)
+[![Automated tests: 129 passed](docs/badges/tests.svg)](https://github.com/rachit1807/FitCoachAI/actions)
+![Exercises](docs/badges/exercises.svg)
+![Privacy](docs/badges/privacy.svg)
 
 ## Highlights
 

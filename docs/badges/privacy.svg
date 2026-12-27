@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="125" height="22" viewBox="0 0 125 22" role="img" aria-label="Privacy: On device">
+  <title>Privacy: On device</title>
+  <clipPath id="round"><rect width="125" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#round)">
+    <rect width="55" height="22" fill="#4b505b"/>
+    <rect x="55" width="70" height="22" fill="#5555aa"/>
+  </g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="27.5" y="15" fill="#fff">Privacy</text>
+    <text x="90.0" y="15" fill="#fff">On device</text>
+  </g>
+</svg>

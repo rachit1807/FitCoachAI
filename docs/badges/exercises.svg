@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98" height="22" viewBox="0 0 98 22" role="img" aria-label="Exercises: 15">
+  <title>Exercises: 15</title>
+  <clipPath id="round"><rect width="98" height="22" rx="4"/></clipPath>
+  <g clip-path="url(#round)">
+    <rect width="70" height="22" fill="#4b505b"/>
+    <rect x="70" width="28" height="22" fill="#ff9b72"/>
+  </g>
+  <g font-family="Verdana,DejaVu Sans,sans-serif" font-size="11" text-anchor="middle">
+    <text x="35.0" y="15" fill="#fff">Exercises</text>
+    <text x="84.0" y="15" fill="#182033">15</text>
+  </g>
+</svg>
