@@ -1,0 +1,17 @@
+import React,{useState} from 'react';
+import {EXERCISES} from './engine';
+import {validRoutine} from './advanced';
+const empty=()=>({exercise:'squat',sets:2,target:10,rest:45});
+const key='fitcoach-routines-v1';
+function load(){try{const r=JSON.parse(localStorage.getItem(key)||'[]');return Array.isArray(r)?r.filter(x=>validRoutine(x.name,x.steps)):[];}catch{return [];}}
+export default function Routines({onStart,locked}){
+ const [name,setName]=useState(''),[steps,setSteps]=useState([empty()]),[saved,setSaved]=useState(load),[error,setError]=useState(''),[editing,setEditing]=useState(null);
+ function persist(next){try{localStorage.setItem(key,JSON.stringify(next));setSaved(next);return true;}catch{setError('Browser storage is unavailable.');return false;}}
+ function store(){if(!validRoutine(name,steps)){setError('Enter a name and valid exercise targets.');return;}const routine={id:editing??crypto.randomUUID(),name:name.trim(),steps:steps.map(s=>({...s}))};if(persist([...saved.filter(r=>r.id!==routine.id),routine])){setEditing(null);setName('');setSteps([empty()]);setError('');}}
+ const update=(i,k,v)=>setSteps(old=>old.map((s,j)=>i===j?{...s,[k]:v}:s));
+ return <><section className="heading"><div><div className="eyebrow">PERSONAL TRAINING</div><h1>Workout <em>routines.</em></h1><p>Arrange your exercises in the order you want to train.</p></div></section>
+ <section className="panel history-panel routine-builder"><div className="card-top"><b>{editing?'Edit routine':'Build a routine'}</b></div><label>Routine name<input className="routine-name" value={name} maxLength={60} onChange={e=>setName(e.target.value)} placeholder="e.g. Full body"/></label>
+ {steps.map((s,i)=><div className="routine-row" key={i}><span>{i+1}</span><label>Exercise<select value={s.exercise} onChange={e=>update(i,'exercise',e.target.value)}>{Object.entries(EXERCISES).map(([id,x])=><option key={id} value={id}>{x.name}</option>)}</select></label>{[['sets','Sets',1,10],['target','Reps',1,50],['rest','Rest (s)',5,300]].map(([k,label,min,max])=><label key={k}>{label}<input type="number" min={min} max={max} value={s[k]} onChange={e=>update(i,k,Number(e.target.value))}/></label>)}<button className="icon-btn" disabled={steps.length===1} onClick={()=>setSteps(old=>old.filter((_,j)=>i!==j))} aria-label={'Remove exercise '+(i+1)}>×</button></div>)}
+ <div className="routine-actions"><button className="secondary" disabled={steps.length>=12} onClick={()=>setSteps(old=>[...old,empty()])}>+ Add exercise</button><button className="primary" onClick={store}>Save routine</button>{editing&&<button className="secondary" onClick={()=>{setEditing(null);setName('');setSteps([empty()])}}>Cancel edit</button>}</div>{error&&<p className="error">{error}</p>}</section>
+ <section className="panel history-panel"><div className="card-top"><b>Saved routines</b><span className="status">{saved.length}</span></div>{saved.length===0?<p className="empty">Create a routine to train multiple exercises in one session.</p>:saved.map(r=><div className="saved-routine" key={r.id}><div><b>{r.name}</b><p>{r.steps.map(s=>EXERCISES[s.exercise].name+' '+s.sets+'×'+s.target).join(' · ')}</p></div><button className="secondary" onClick={()=>{setEditing(r.id);setName(r.name);setSteps(r.steps.map(s=>({...s})))}}>Edit</button><button className="secondary" onClick={()=>{if(confirm('Delete this routine?'))persist(saved.filter(x=>x.id!==r.id));}}>Delete</button><button className="primary" disabled={locked} onClick={()=>onStart(r)}>Start routine</button></div>)}</section></>;
+}
